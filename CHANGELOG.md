@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.8.2] - 2026-12-15
+
+### Changed
+
+- Updated axios to 1.22.0, commander to 15.1.0, rimraf to 6.1.5, CauldronModManager to 0.3.1 and pkg to 6.26.3
+
+### Security
+
+- Updated `tar` (build tooling only, not in the release binaries) to 8.1.9 to fix high-severity vulnerabilities.
+  Building now requires Node.js 22 or newer
+
 ## [v0.8.1] - 2026-10-31
 
 ### Changed
@@ -314,7 +325,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bug meaning credentials weren't being updated in time for API Manager to find them.
 
 
-[unreleased]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.8.0...HEAD
+[unreleased]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.8.2...HEAD
+[v0.8.2]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.8.1...v0.8.2
 [v0.8.1]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.8.0...v0.8.1
 [v0.8.0]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.7.1...v0.8.0
 [v0.7.1]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.7.0...v0.7.1

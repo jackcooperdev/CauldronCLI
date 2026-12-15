@@ -1,6 +1,6 @@
 # Cauldron CLI
 
-> This Documentation is correct for version [0.8.1](https://github.com/jackcooperdev/CauldronCLI/releases/tag/v0.8.1)
+> This Documentation is correct for version [0.8.2](https://github.com/jackcooperdev/CauldronCLI/releases/tag/v0.8.2)
 > of CauldronCLI
 
 ## What does this do?
