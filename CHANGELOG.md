@@ -7,11 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [v0.8.2] - 2026-12-15
+## [v0.8.2] - 2026-12-16
 
 ### Changed
 
-- Updated axios to 1.22.0, commander to 15.1.0, rimraf to 6.1.5, CauldronModManager to 0.3.1 and pkg to 6.26.3
+- Updated axios to 1.22.0, commander to 15.1.0, rimraf to 6.1.5, CauldronModManager to 0.4.0 and pkg to 6.26.3
+- CurseForge lookups are no longer limited to mods, so projects such as resource packs can be matched by slug
+
+### Fixed
+
+- `createMPack` failing with `invalid_loader` for the default `vanilla` loader
+- Adding Modrinth mods that only support the `minecraft` loader being rejected for the pack's loader
 
 ### Security
 

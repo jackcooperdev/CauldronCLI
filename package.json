@@ -25,7 +25,7 @@
   "description": "",
   "dependencies": {
     "@jackcooperdev/cauldronengine": "^0.16.0",
-    "@jackcooperdev/cmm": "^0.3.1",
+    "@jackcooperdev/cmm": "^0.4.0",
     "axios": "^1.22.0",
     "commander": "^15.1.0",
     "jwt-decode": "^4.0.0",
