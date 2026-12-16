@@ -1,6 +1,6 @@
 {
   "name": "cauldroncli",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "scripts": {
     "local": "npm i file:../CauldronEngine file:../CauldronModManager",
     "build": "node build.js",
