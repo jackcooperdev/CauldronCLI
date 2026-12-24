@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.9.0] - 2026-12-24
+
+### Changed
+
+- Updated CauldronEngine to 0.17.0. Java and game files are downloaded compressed where Mojang provides them, up to 128
+  files download at once, and failed downloads are retried 5 times instead of 50
+- The game is started directly on Windows, and the game process is watched through CauldronEngine's `watcher` export
+
+### Fixed
+
+- Files that never match their checksum now fail after 3 tries instead of downloading forever (from CauldronEngine 0.17.0)
+
+### Security
+
+- Demo accounts not being started in demo mode (from CauldronEngine 0.17.0)
+- The launch command, including the access token, is no longer written to a file (from CauldronEngine 0.17.0)
+
+### Removed
+
+- **Breaking:** `FORCE_MODE` in `cauldroncli_admin.json`. The setting is no longer read, so it can be removed from the file
+
 ## [v0.8.3] - 2026-12-16
 
 ### Changed
@@ -337,7 +358,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bug meaning credentials weren't being updated in time for API Manager to find them.
 
 
-[unreleased]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.8.3...HEAD
+[unreleased]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.9.0...HEAD
+[v0.9.0]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.8.3...v0.9.0
 [v0.8.3]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.8.2...v0.8.3
 [v0.8.2]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.8.1...v0.8.2
 [v0.8.1]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.8.0...v0.8.1

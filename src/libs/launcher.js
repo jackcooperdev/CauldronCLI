@@ -87,7 +87,6 @@ async function createMinecraftInstance(sessionID, authData, profileInfo, install
                 await installGame(profileInfo.options.version,profileInfo.options.loaderInfo)
                 resolve('installed')
             } else {
-                //process.exit(0)
                 const launchMinecraftSession = await startGame(profileInfo.options.version,profileInfo.options.loaderInfo,authData,profileInfo.overrides);
                 //const launchMinecraftSession = await startGame(profileInfo.options.version, )
                 resolve(launchMinecraftSession);

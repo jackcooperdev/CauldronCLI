@@ -1,6 +1,6 @@
 # Cauldron CLI
 
-> This Documentation is correct for version [0.8.3](https://github.com/jackcooperdev/CauldronCLI/releases/tag/v0.8.3)
+> This Documentation is correct for version [0.9.0](https://github.com/jackcooperdev/CauldronCLI/releases/tag/v0.9.0)
 > of CauldronCLI
 
 ## What does this do?
@@ -154,7 +154,6 @@ Created in your home folder on first run.
 
 ```json
 {
-  "FORCE_MODE": false,
   "CAULDRON_PATH": "/home/user/.cauldron",
   "RESOURCE_SERVER": "https://resources.cauldronmc.com",
   "AUTO_UPDATE": true

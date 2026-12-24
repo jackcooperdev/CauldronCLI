@@ -1,5 +1,9 @@
 #!/usr/bin/env node
 const { Command } = require('commander');
+if (process.env.CAULDRON_WATCHER) {
+    require("@jackcooperdev/cauldronengine/watcher");
+    return;
+}
 
 const program = new Command();
 
