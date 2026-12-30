@@ -41,26 +41,44 @@ async function createModpack(type, payload) {
         }
     })
 }
+const ITEM_TYPES = ['mod', 'plugin', 'resourcepack', 'world', 'customization', 'datapack', 'addon', 'modpack', 'shader'];
 
-async function installModpack(packName) {
-     return new Promise(async (resolve, reject) => {
+function parseItem(item) {
+    const match = item.trim().match(/^(?:([^:@]+):)?([^:@]+)(?:@(\d+|[A-Za-z0-9]{8}|latest))?$/);
 
-        let packPath = path.join(CAULDRON_PATH,'modpacks',packName);
-        if (!fs.existsSync(packPath)) {
-            reject(false);
-        };
-        
-        let destPath = path.join(CAULDRON_PATH,'sessions',packName)
+    if (!match) {
+        throw new Error(`Invalid item "${item}", expected [type:]slug[@version]`);
+    }
 
-        // await installMods(packPath,destPath)
-        await installMods(packPath,destPath);
-
-        let info = await getPackInfo(packPath)
-
-        resolve(info)
-     })
+    const [, type = 'mod', slug, version = 'latest'] = match;
+    if (!ITEM_TYPES.includes(type)) {
+        throw new Error(`Invalid type "${type}" in "${item}", expected one of: ${ITEM_TYPES.join(', ')}`);
+    }
+    return { type, slug, version: /^\d+$/.test(version) ? Number(version) : version };
 }
 
 
 
-module.exports = { createModpack, installModpack };
+
+async function installModpack(packName) {
+    return new Promise(async (resolve, reject) => {
+
+        let packPath = path.join(CAULDRON_PATH, 'modpacks', packName);
+        if (!fs.existsSync(packPath)) {
+            reject(false);
+        };
+
+        let destPath = path.join(CAULDRON_PATH, 'sessions', packName)
+
+        // await installMods(packPath,destPath)
+        await installMods(packPath, destPath);
+
+        let info = await getPackInfo(packPath)
+
+        resolve(info)
+    })
+}
+
+
+
+module.exports = { createModpack, installModpack, parseItem };

@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.10.0] - 2026-12-30
+
+### Added
+
+- `createMPack` accepts `[type:]slug[@version]` for each entry in `--curseforge_mods` and `--modrinth_mods`. `@version`
+  pins a CurseForge file ID or Modrinth version ID, and `type` adds CurseForge content other than mods, such as
+  `resourcepack` or `shader`
+
+### Changed
+
+- Updated CauldronModManager to 0.5.0
+- **Breaking:** `createMPack`, and `start` with mod flags, no longer replace an existing modpack of the same name. They
+  report `Modpack Already Exists with that name`
+- **Breaking:** CurseForge slugs are matched against mods only. In `createMPack`, prefix other content with its type,
+  e.g. `resourcepack:<slug>`
+
 ## [v0.9.0] - 2026-12-24
 
 ### Changed
@@ -358,7 +374,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bug meaning credentials weren't being updated in time for API Manager to find them.
 
 
-[unreleased]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.9.0...HEAD
+[unreleased]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.10.0...HEAD
+[v0.10.0]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.9.0...v0.10.0
 [v0.9.0]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.8.3...v0.9.0
 [v0.8.3]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.8.2...v0.8.3
 [v0.8.2]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.8.1...v0.8.2
