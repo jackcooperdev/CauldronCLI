@@ -1,5 +1,5 @@
 const { Command } = require('commander');
-const { createModpack, installModpack } = require('../utils/modpack');
+const { createModpack, installModpack, parseItem } = require('../utils/modpack');
 const { createOutput } = require("../utils/output");
 const path = require('path');
 const { cauldronLogger } = require('@jackcooperdev/cauldronengine/logger');
@@ -21,41 +21,48 @@ module.exports = {
         .action(async (options) => {
             let headless = options.headless;
             const out = createOutput(headless);
-            let { mc_loader, mc_version,mc_loader_version,name, curseforge_mods, modrinth_mods } = options
-            let mods = [];
-
-            if (curseforge_mods) {
-                let temp = curseforge_mods.split(",");
-                for (let mod of temp) {
-                    mods.push({
-                        'slug': mod,
-                        source: 'cf'
-                    })
-                }
-            }
-            if (modrinth_mods) {
-                let temp = modrinth_mods.split(",");
-                for (let mod of temp) {
-                    mods.push({
-                        'slug': mod,
-                        source: 'mr'
-                    })
-                }
-            }
-            let packPayload = {
-                name,
-                loader: mc_loader,
-                loaderVersion:mc_loader_version,
-                minecraftVersion: mc_version,
-                author: 'cmm',
-                mods: mods
-            }
+            let { mc_loader, mc_version, mc_loader_version, name, curseforge_mods, modrinth_mods } = options
             try {
+                let mods = [];
+
+                if (curseforge_mods) {
+                    let temp = curseforge_mods.split(",");
+                    let parsedMods = temp.map(parseItem);
+                    for (let mod of parsedMods) {
+                        mods.push({
+                            'slug': mod.slug,
+                            source: 'cf',
+                            type: mod.type,
+                            version: mod.version
+                        })
+                    }
+                }
+                if (modrinth_mods) {
+                    let temp = modrinth_mods.split(",");
+                    let parsedMods = temp.map(parseItem);
+                    for (let mod of parsedMods) {
+                        mods.push({
+                            'slug': mod.slug,
+                            source: 'mr',
+                            type:mod.type,
+                            version:mod.version
+                        })
+                    }
+                }
+                let packPayload = {
+                    name,
+                    loader: mc_loader,
+                    loaderVersion: mc_loader_version,
+                    minecraftVersion: mc_version,
+                    author: 'cmm',
+                    mods: mods
+                }
+
                 await createModpack('custom', packPayload);
                 await installModpack(packPayload.name)
                 out.success(packPayload)
             } catch (e) {
-                out.error(e)
+                out.error(e.message || e)
             }
 
 
@@ -171,7 +178,7 @@ module.exports = {
                     }
                 }
 
-                await addMods(packPath,mods);
+                await addMods(packPath, mods);
 
 
             }

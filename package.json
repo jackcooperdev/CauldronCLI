@@ -1,6 +1,6 @@
 {
   "name": "cauldroncli",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "scripts": {
     "local": "npm i file:../CauldronEngine file:../CauldronModManager",
     "build": "node build.js",
@@ -25,7 +25,7 @@
   "description": "",
   "dependencies": {
     "@jackcooperdev/cauldronengine": "^0.17.0",
-    "@jackcooperdev/cmm": "^0.4.0",
+    "@jackcooperdev/cmm": "^0.5.0",
     "axios": "^1.22.0",
     "commander": "^15.1.0",
     "jwt-decode": "^4.0.0",
