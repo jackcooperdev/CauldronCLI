@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.10.1] - 2026-12-31
+
+### Changed
+
+- Updated CauldronModManager to 0.5.1
+
+### Fixed
+
+- `importMPack` no longer fails on a Modrinth modpack (`.mrpack`) that contains shader packs (from CauldronModManager 0.5.1)
+
 ## [v0.10.0] - 2026-12-30
 
 ### Added
@@ -374,7 +384,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bug meaning credentials weren't being updated in time for API Manager to find them.
 
 
-[unreleased]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.10.0...HEAD
+[unreleased]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.10.1...HEAD
+[v0.10.1]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.10.0...v0.10.1
 [v0.10.0]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.9.0...v0.10.0
 [v0.9.0]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.8.3...v0.9.0
 [v0.8.3]: https://github.com/jackcooperdev/CauldronCLI/compare/v0.8.2...v0.8.3
