@@ -59,7 +59,7 @@ module.exports = {
                 }
 
                 await createModpack('custom', packPayload);
-                await installModpack(packPayload.name)
+                //await installModpack(packPayload.name)
                 out.success(packPayload)
             } catch (e) {
                 out.error(e.message || e)
@@ -90,7 +90,7 @@ module.exports = {
             }
             try {
                 let packName = await createModpack('premade', payload);
-                await installModpack(packName.name)
+                //await installModpack(packName.name)
 
                 out.success(packName)
 

@@ -24,8 +24,8 @@
   "homepage": "https://github.com/jackcooperdev/CauldronCLI#readme",
   "description": "",
   "dependencies": {
-    "@jackcooperdev/cauldronengine": "^0.17.0",
-    "@jackcooperdev/cmm": "^0.5.1",
+    "@jackcooperdev/cauldronengine": "file:../CauldronEngine",
+    "@jackcooperdev/cmm": "file:../CauldronModManager",
     "axios": "^1.22.0",
     "commander": "^15.1.0",
     "jwt-decode": "^4.0.0",

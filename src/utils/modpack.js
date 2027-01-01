@@ -60,7 +60,7 @@ function parseItem(item) {
 
 
 
-async function installModpack(packName) {
+async function installModpack(packName, profileName) {
     return new Promise(async (resolve, reject) => {
 
         let packPath = path.join(CAULDRON_PATH, 'modpacks', packName);
@@ -68,9 +68,8 @@ async function installModpack(packName) {
             reject(false);
         };
 
-        let destPath = path.join(CAULDRON_PATH, 'sessions', packName)
+        let destPath = path.join(CAULDRON_PATH, 'sessions', profileName)
 
-        // await installMods(packPath,destPath)
         await installMods(packPath, destPath);
 
         let info = await getPackInfo(packPath)

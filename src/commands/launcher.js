@@ -10,28 +10,23 @@ const axios = require('axios')
 const { createModpack, createCurseforgePack, createModrinthPack, installModpack } = require("../utils/modpack.js");
 const { createOutput } = require("../utils/output");
 const { jwtDecode } = require("jwt-decode");
+const { checkForExisting, getProfile } = require('../libs/profile.js');
 
 
 
 module.exports = {
     start: new Command('start')
-        .description('Launch a Minecraft Instance')
-        .option('-v, --mc_version <type>', 'Minecraft Version')
-        .option('-l, --mc_loader <type>', 'Minecraft Loader', 'vanilla')
-        .option('-x, --mc_loader_version <type>', 'Minecraft Loader Version', undefined)
-        .option('-n --name <name>', 'Instance Name')
+        .description('Launch a Minecraft Profile')
+        .requiredOption('-n --name <name>', 'Profile Name')
         .option('-m, --account <token>', 'Minecraft Access Token')
         .option('-i, --dry', "Install but dont launch", false)
         .option('-d, --debug', 'output extra debugging information')
         .option('-g, --headless', 'Skip Interactive Elements')
-        .option('--curseforge_mods <mods>', 'CSV of curseforge slugs')
-        .option('--modrinth_mods <mods>', 'CSV of modrinth slugs')
-        .option('-c --cache', 'Use Cache For Modpack')
         .option('-o --overrides <overrides>', 'Overrides When Launching (CSV) e.g ram=2,ram_low=1')
 
         .action(async (options) => {
             try {
-                let { mc_loader, mc_version, mc_loader_version, name, curseforge_mods, modrinth_mods, cache, overrides, account,dry } = options
+                let { name, overrides, account,dry } = options
                 let headless = options.headless;
                 let offlineMode = false;
                 const out = createOutput(headless);
@@ -100,80 +95,38 @@ module.exports = {
                     username = accountData.pfd[0].name
                 } else {
                     cauldronLogger.warn('No Valid MC Auth Token Provided Locking to Demo Mode');
-                }
-              
-                let profileInfo = {
+                };
+
+                // Check if Profile Exists
+
+                let profileExists = checkForExisting(name);
+                if (!profileExists) {
+                    out.error('Profile Does not exist! Create one with create!');
+                };
+
+                let profile = getProfile(name);
+
+
+                 let profileInfo = {
                     options: {
-                        version: options.mc_version,
+                        version: profile.version,
                         loaderInfo: {
-                            type: mc_loader,
-                            version: mc_loader_version
+                            type: profile.loader.type,
+                            version: profile.loader.version
                         }
                     },
                     overrides: overrides
                 }
+
+                console.log(profileInfo)
+      
+                   
                 cauldronLogger.debug(profileInfo);
                 let sessionName = `quick-${options.mc_loader}-${options.mc_version}`
                 if (options.name) {
                     sessionName = options.name
                 }
 
-                // Create and Install Modpack
-                if ((curseforge_mods || modrinth_mods) && !cache) {
-                    let mods = [];
-
-                    if (curseforge_mods) {
-                        let temp = curseforge_mods.split(",");
-                        for (let mod of temp) {
-                            mods.push({
-                                'slug': mod,
-                                source: 'cf'
-                            })
-                        }
-                    }
-                    if (modrinth_mods) {
-                        let temp = modrinth_mods.split(",");
-                        for (let mod of temp) {
-                            mods.push({
-                                'slug': mod,
-                                source: 'mr'
-                            })
-                        }
-                    }
-                    let packPayload = {
-                        name,
-                        loader: mc_loader,
-                        minecraftVersion: mc_version,
-                        author: 'cmm',
-                        mods: mods
-                    }
-
-                    try {
-                        await createModpack('custom', packPayload);
-                        await installModpack(packPayload.name)
-                    } catch (e) {
-                        out.error(e)
-                    }
-                } else if (cache || name) {
-                    // Cache Look for modpack inside named folder
-                    let expDir = path.join(getEnginePath(), 'modpacks', name);
-                    if (fs.existsSync(expDir)) {
-
-                        let info = await installModpack(name);
-                        profileInfo.options.version = info.versions.minecraft;
-                        profileInfo.options.loaderInfo.type = info.versions.loader.type;
-                        profileInfo.options.loaderInfo.version = info.versions.loader.version
-                    };
-                };
-
-                if (!profileInfo.options.version) {
-                    cauldronLogger.error("Please Define A version!")
-                    if (headless) {
-                        out.error('please define a version');
-
-                    }
-                    process.exit(1)
-                }
                 
                 cauldronLogger.info(`Starting Minecraft Version: ${profileInfo.options.version} (${profileInfo.options.loaderInfo.type}) with account ${username}`);
                 const startLaunch = await createMinecraftInstance(sessionName, mc_account, profileInfo, options.dry);
